@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SolanumX</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- TITLE BAR -->
+    <header id="titlebar">
+      <div id="titlebar-left">
+        <span id="logo">🥔 SolanumX</span>
+        <nav id="menubar">
+          <div class="menu-item" data-menu="file">File</div>
+          <div class="menu-item" data-menu="edit">Edit</div>
+          <div class="menu-item" data-menu="view">View</div>
+          <div class="menu-item" data-menu="run">Run</div>
+        </nav>
+      </div>
+      <div id="titlebar-center">
+        <span id="project-name">untitled.sxproj</span>
+      </div>
+      <div id="titlebar-right">
+        <button class="tb-btn" id="btn-save" title="Save (Ctrl+S)"><i class="ti ti-device-floppy"></i></button>
+        <button class="tb-btn" id="btn-preview" title="Preview"><i class="ti ti-player-play"></i></button>
+        <button class="tb-btn" id="btn-export" title="Export Code"><i class="ti ti-download"></i></button>
+      </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <div id="main">
+
+      <!-- LEFT: COMPONENT PALETTE -->
+      <aside id="palette">
+        <div class="panel-header">Components</div>
+        <div class="palette-section">
+          <div class="palette-section-label">Basic</div>
+          <div class="palette-item" draggable="true" data-type="button">
+            <i class="ti ti-square-rounded"></i><span>Button</span>
+          </div>
+          <div class="palette-item" draggable="true" data-type="label">
+            <i class="ti ti-text-size"></i><span>Label</span>
+          </div>
+          <div class="palette-item" draggable="true" data-type="input">
+            <i class="ti ti-forms"></i><span>Input</span>
+          </div>
+          <div class="palette-item" draggable="true" data-type="textarea">
+            <i class="ti ti-text-wrap"></i><span>Textarea</span>
+          </div>
+          <div class="palette-item" draggable="true" data-type="select">
+            <i class="ti ti-selector"></i><span>Select</span>
+          </div>
+          <div class="palette-item" draggable="true" data-type="checkbox">
+            <i class="ti ti-checkbox"></i><span>Checkbox</span>
+          </div>
+        </div>
+        <div class="palette-section">
+          <div class="palette-section-label">Layout</div>
+          <div class="palette-item" draggable="true" data-type="card">
+            <i class="ti ti-layout-cards"></i><span>Card</span>
+          </div>
+          <div class="palette-item" draggable="true" data-type="divider">
+            <i class="ti ti-separator"></i><span>Divider</span>
+          </div>
+          <div class="palette-item" draggable="true" data-type="image">
+            <i class="ti ti-photo"></i><span>Image</span>
+          </div>
+        </div>
+        <div class="palette-section">
+          <div class="palette-section-label">Data</div>
+          <div class="palette-item" draggable="true" data-type="table">
+            <i class="ti ti-table"></i><span>Table</span>
+          </div>
+          <div class="palette-item" draggable="true" data-type="badge">
+            <i class="ti ti-tag"></i><span>Badge</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER: CANVAS -->
+      <div id="canvas-area">
+        <div id="canvas-toolbar">
+          <div class="toolbar-group">
+            <button class="tool-btn active" id="tool-select" title="Select"><i class="ti ti-cursor-arrow"></i></button>
+            <button class="tool-btn" id="tool-pan" title="Pan"><i class="ti ti-hand-grab"></i></button>
+          </div>
+          <div class="toolbar-sep"></div>
+          <div class="toolbar-group">
+            <button class="tool-btn" id="btn-undo" title="Undo"><i class="ti ti-arrow-back-up"></i></button>
+            <button class="tool-btn" id="btn-redo" title="Redo"><i class="ti ti-arrow-forward-up"></i></button>
+          </div>
+          <div class="toolbar-sep"></div>
+          <div class="toolbar-group">
+            <button class="tool-btn" id="btn-delete" title="Delete selected"><i class="ti ti-trash"></i></button>
+            <button class="tool-btn" id="btn-clear" title="Clear canvas"><i class="ti ti-layout-off"></i></button>
+          </div>
+          <div class="toolbar-sep"></div>
+          <div class="toolbar-group snap-group">
+            <label class="snap-label"><input type="checkbox" id="snap-toggle" checked /> Snap to grid</label>
+          </div>
+          <div id="canvas-info">
+            <span id="el-count">0 elements</span>
+            <span id="zoom-level">100%</span>
+          </div>
+        </div>
+
+        <div id="canvas-wrap">
+          <div id="canvas">
+            <div id="canvas-empty">
+              <i class="ti ti-drag-drop"></i>
+              <p>Drag a component here to get started</p>
+              <small>or double-click the canvas</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: PROPERTIES -->
+      <aside id="props-panel">
+        <div class="panel-tabs">
+          <button class="panel-tab active" data-tab="props">Properties</button>
+          <button class="panel-tab" data-tab="events">Events</button>
+          <button class="panel-tab" data-tab="code">Code</button>
+        </div>
+
+        <div class="panel-tab-content active" id="tab-props">
+          <div id="no-selection">
+            <i class="ti ti-cursor-arrow"></i>
+            <p>Select a component<br/>to edit properties</p>
+          </div>
+          <div id="props-form" style="display:none"></div>
+        </div>
+
+        <div class="panel-tab-content" id="tab-events">
+          <div id="no-selection-ev">
+            <i class="ti ti-plug"></i>
+            <p>Select a component<br/>to wire events</p>
+          </div>
+          <div id="events-form" style="display:none"></div>
+        </div>
+
+        <div class="panel-tab-content" id="tab-code">
+          <div id="code-actions">
+            <button id="btn-copy-code"><i class="ti ti-copy"></i> Copy</button>
+          </div>
+          <pre id="code-output">// Select a component to see generated code</pre>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- STATUS BAR -->
+    <footer id="statusbar">
+      <span id="status-msg">Ready — SolanumX v0.1.0 🥔</span>
+      <span id="status-right">
+        <span id="api-status" class="status-dot offline" title="API offline"></span>
+        API
+      </span>
+    </footer>
+
+  </div>
+
+  <!-- CONTEXT MENU -->
+  <div id="context-menu">
+    <div class="ctx-item" data-action="duplicate"><i class="ti ti-copy"></i> Duplicate</div>
+    <div class="ctx-item" data-action="bring-front"><i class="ti ti-stack-2"></i> Bring to front</div>
+    <div class="ctx-item" data-action="send-back"><i class="ti ti-stack-back"></i> Send to back</div>
+    <div class="ctx-sep"></div>
+    <div class="ctx-item danger" data-action="delete"><i class="ti ti-trash"></i> Delete</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
